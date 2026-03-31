@@ -1,0 +1,25 @@
+# deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: poc-ssm-reader
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: poc-ssm-reader
+  template:
+    metadata:
+      labels:
+        app: poc-ssm-reader
+    spec:
+      containers:
+        - name: poc-ssm-reader
+          image: localhost/poc-ssm-reader:local
+          imagePullPolicy: Never
+          envFrom:
+            - secretRef:
+                name: aws-creds
+          env:
+            - name: AWS_REGION
+              value: "us-west-2"

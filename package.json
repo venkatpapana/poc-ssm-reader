@@ -1,0 +1,8 @@
+{
+  "name": "poc-ssm-reader",
+  "version": "1.0.0",
+  "main": "app.js",
+  "dependencies": {
+    "@aws-sdk/client-ssm": "^3.0.0"
+  }
+}
